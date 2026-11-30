@@ -149,6 +149,12 @@ function init() {
     renderServices();
     renderTestimonials();
     initScrollReveal();
+    // Every "Book" button opens the booking link in a new tab
+    document.querySelectorAll('a.btn[href="#booking"]').forEach(function (a) {
+        a.href = CONFIG.bookingLink;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+    });
 }
 
 if (document.readyState === 'loading') {
